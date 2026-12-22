@@ -11,6 +11,7 @@ ignore = {
 	"icon.png",
 	".gitignore",
 	"LICENSE",
+	"screenshot.png",
 	".git"
 }
 
