@@ -1,0 +1,77 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Mod",
+			"type": "process",
+			"command": "python",
+			"args": [
+				"${workspaceFolder}/.vscode/build_mod.py"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"reveal": "silent",
+				"panel": "shared",
+				"clear": true
+			}
+		},
+		{
+			"label": "Release Mod",
+			"type": "process",
+			"command": "python",
+			"args": [
+				"${workspaceFolder}/.vscode/release_mod.py"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"dependsOn": "Build Mod",
+			"dependsOrder": "sequence",
+			"problemMatcher": [],
+			"group": "build",
+			"presentation": {
+				"reveal": "silent",
+				"panel": "shared",
+				"clear": true
+			}
+		},
+		{
+			"label": "Make Lights",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"D:/Games/OpenLocoland/tools/Locoland-Modding-Scripts/scripts/vid_lightgen.py",
+				"${workspaceFolder}/lights.ini",
+				"-o",
+				"${workspaceFolder}/vid",
+			],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent",
+				"panel": "shared",
+				"clear": true
+			}
+		},
+		{
+			"label": "Clean Up VIDs",
+			"type": "shell",
+			"command": "${workspaceFolder}/.vscode/delete_except_vid.bat",
+			"args": [
+				"${workspaceFolder}/vid",
+			],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent",
+				"panel": "shared",
+				"clear": true
+			}
+		}
+	]
+}

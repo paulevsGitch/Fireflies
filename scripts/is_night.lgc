@@ -1,0 +1,22 @@
+int _old_is_night;
+int _new_is_night;
+
+// Get light state depending on night/day. If on then 1, if off then 0
+_IsNightGammaCheck() {
+	// Check if time is day, taken from ChangeFonarState
+	if (GetGammaIntensive(GetGamma()) < 10000) return 0;
+	return 1;
+}
+
+IsNightLoop() {
+	_old_is_night = _new_is_night;
+	_new_is_night = GetGammaIntensive(GetGamma()) > 10000;
+}
+
+IsNight() {
+	return _new_is_night;
+}
+
+IsNightToggled() {
+	return _old_is_night != _new_is_night;
+}

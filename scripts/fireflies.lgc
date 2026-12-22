@@ -1,0 +1,67 @@
+#define FIREFLIES_MAX_COUNT 4096
+#define FIREFLIES_UPDATES_COUNT 8
+
+int _fireflies[FIREFLIES_MAX_COUNT], _fireflies_directions[FIREFLIES_MAX_COUNT], _fireflies_count;
+
+int _fireflies_update_ticks;
+int _vid_fireflies_green;
+int _vid_fireflies_blue;
+int _vid_fireflies_yellow;
+int _vid_fireflies_purple;
+
+InitFirefliesStart() {
+	_vid_fireflies_green = GetModVid("fireflies:fireflies_green");
+	_vid_fireflies_blue = GetModVid("fireflies:fireflies_blue");
+	_vid_fireflies_yellow = GetModVid("fireflies:fireflies_yellow");
+	_vid_fireflies_purple = GetModVid("fireflies:fireflies_purple");
+}
+
+InitFirefliesSprite(int sprite, int vid) {
+	if (_fireflies_count == FIREFLIES_MAX_COUNT) return;
+
+	if (
+		vid != _vid_fireflies_green
+		&& vid != _vid_fireflies_blue
+		&& vid != _vid_fireflies_yellow
+		&& vid != _vid_fireflies_purple
+	) return;
+
+	_fireflies[_fireflies_count++] = sprite;
+
+	Action(sprite, ACT_SET_INVISIBLE, 1);
+	Action(Action(sprite, ACT_GET_LINK), ACT_SET_INVISIBLE, 1);
+}
+
+InitFirefliesEnd() {
+	ShuffleArray(_fireflies, _fireflies_count);
+}
+
+UpdateFireflies() {
+	if (!OneTimeInSecond()) return;
+	if (!_fireflies_count) return;
+
+	if (IsNightToggled()) _fireflies_update_ticks = 0;
+	if (_fireflies_update_ticks == FIREFLIES_UPDATES_COUNT) return;
+
+	int index, firefly, is_night;
+	is_night = IsNight();
+
+	for (index = _fireflies_update_ticks; index < _fireflies_count; index += FIREFLIES_UPDATES_COUNT) {
+		firefly = _fireflies[index];
+
+		if (is_night) {
+			Action(firefly, ACT_CLEAR_STACK);
+			Action(firefly, ACT_CHANGE_ANIMATION, ANI_BIRTH);
+			Action(firefly, ACT_SET_INVISIBLE, 0);
+			Action(Action(firefly, ACT_GET_LINK), ACT_SET_INVISIBLE, 0);
+		}
+		else {
+			Action(firefly, ACT_CLEAR_STACK);
+			Action(firefly, ACT_CHANGE_ANIMATION, ANI_DEATH);
+			AddCommand(firefly, ACT_SET_INVISIBLE, 1);
+			AddCommand(Action(firefly, ACT_GET_LINK), ACT_SET_INVISIBLE, 1);
+		}
+	}
+
+	_fireflies_update_ticks++;
+}

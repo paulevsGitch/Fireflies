@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"name": "Fireflies",
+	"version": "0.1",
+	"author": "paulevs",
+	"description": "A small mod that adds 4 different colorful fireflies for map decoration",
+	"order": [
+		"fireflies_green",
+		"fireflies_blue",
+		"fireflies_yellow",
+		"fireflies_purple"
+	],
+	"scripts": [
+		"shuffle_array.lgc",
+		"is_night.lgc",
+		"fireflies.lgc",
+		"main.lgc"
+	]
+}

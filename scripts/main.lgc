@@ -1,0 +1,16 @@
+MapInit() {
+	InitFirefliesStart();
+
+	int sprite, vid;
+	for (sprite = FirstSprite(); sprite; sprite = NextSprite()) {
+		vid = GetUnitVid(sprite);
+		InitFirefliesSprite(sprite, vid);
+	}
+
+	InitFirefliesEnd();
+}
+
+MapLoop() {
+	IsNightLoop();
+	UpdateFireflies();
+}

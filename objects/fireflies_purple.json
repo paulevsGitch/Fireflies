@@ -1,0 +1,45 @@
+{
+	"format": 1,
+	"name": "Fireflies Purple",
+	"spriteType": "OBJECT",
+	"spriteClass": "OBJECT",
+	"flags": "OWN_COLOURS|P_OnePhase",
+	"imageFile": "vid/fireflies_purple.vid",
+	"moveMask": 15,
+	"sizeX": 8,
+	"sizeY": 8,
+	"sizeZ": 8,
+	"animations": {
+		"STAND": {
+			"frames": 128
+		},
+		"BIRTH": {
+			"frames": 128
+		},
+		"DEATH": {
+			"frames": 128
+		}
+	},
+	"linkNvid": {
+		"spriteType": "OBJECT",
+		"spriteClass": "OBJECT",
+		"flags": "OWN_COLOURS|P_OnePhase|P_SkipMapEd|P_DblLight",
+		"moveMask": 15,
+		"sizeX": 96,
+		"sizeY": 96,
+		"sizeZ": 1,
+		"imageFile": "vid/fireflies_purple-[384F].vid",
+		"syncWithParent": 1,
+		"animations": {
+			"STAND": {
+				"frames": 128
+			},
+			"BIRTH": {
+				"frames": 128
+			},
+			"DEATH": {
+				"frames": 128
+			}
+		}
+	}
+}
