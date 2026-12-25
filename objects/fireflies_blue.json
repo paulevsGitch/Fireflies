@@ -31,7 +31,6 @@
 		"sizeZ": 1,
 		"imageFile": "vid/fireflies_blue-[384F].vid",
 		"syncWithParent": true,
-		"nightLight": 2,
 		"animations": {
 			"STAND": {
 				"frames": 128

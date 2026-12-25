@@ -58,20 +58,6 @@
 				"panel": "shared",
 				"clear": true
 			}
-		},
-		{
-			"label": "Clean Up VIDs",
-			"type": "shell",
-			"command": "${workspaceFolder}/.vscode/delete_except_vid.bat",
-			"args": [
-				"${workspaceFolder}/vid",
-			],
-			"problemMatcher": [],
-			"presentation": {
-				"reveal": "silent",
-				"panel": "shared",
-				"clear": true
-			}
 		}
 	]
 }
