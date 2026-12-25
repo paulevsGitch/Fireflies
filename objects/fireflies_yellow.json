@@ -9,6 +9,7 @@
 	"sizeX": 8,
 	"sizeY": 8,
 	"sizeZ": 8,
+	"altitude": 16,
 	"animations": {
 		"STAND": {
 			"frames": 128
@@ -29,7 +30,8 @@
 		"sizeY": 96,
 		"sizeZ": 1,
 		"imageFile": "vid/fireflies_yellow-[384F].vid",
-		"syncWithParent": 1,
+		"syncWithParent": true,
+		"nightLight": 2,
 		"animations": {
 			"STAND": {
 				"frames": 128

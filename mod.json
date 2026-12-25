@@ -1,9 +1,10 @@
 {
 	"format": 1,
 	"name": "Fireflies",
-	"version": "0.1",
+	"version": "0.2",
 	"author": "paulevs",
 	"description": "A small mod that adds 4 different colorful fireflies for map decoration",
+	"openlocoland": "0.2.15-beta.5",
 	"order": [
 		"fireflies_green",
 		"fireflies_blue",

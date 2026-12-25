@@ -1,7 +1,7 @@
 #define FIREFLIES_MAX_COUNT 4096
 #define FIREFLIES_UPDATES_COUNT 8
 
-int _fireflies[FIREFLIES_MAX_COUNT], _fireflies_directions[FIREFLIES_MAX_COUNT], _fireflies_count;
+int _fireflies[FIREFLIES_MAX_COUNT], _fireflies_count;
 
 int _fireflies_update_ticks;
 int _vid_fireflies_green;
