@@ -42,5 +42,15 @@
 				"frames": 128
 			}
 		}
+	},
+	"names": {
+		"ru": "Фиолетовые светлячки",
+		"pl": "Fioletowe świetliki",
+		"cz": "Fialové světlušky",
+		"de": "Lila Glühwürmchen",
+		"hu": "Lila szentjánosbogarak"
+	},
+	"palette": {
+		"group": "GroupFIREFLIES"
 	}
 }

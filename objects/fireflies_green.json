@@ -42,5 +42,15 @@
 				"frames": 128
 			}
 		}
+	},
+	"names": {
+		"ru": "Зеленые светлячки",
+		"pl": "Zielone świetliki",
+		"cz": "Zelené světlušky",
+		"de": "Grüne Glühwürmchen",
+		"hu": "Zöld szentjánosbogarak"
+	},
+	"palette": {
+		"group": "GroupFIREFLIES"
 	}
 }

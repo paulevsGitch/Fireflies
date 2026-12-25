@@ -42,5 +42,15 @@
 				"frames": 128
 			}
 		}
+	},
+	"names": {
+		"ru": "Синие светлячки",
+		"pl": "Niebieskie świetliki",
+		"cz": "Modré světlušky",
+		"de": "Blaue Glühwürmchen",
+		"hu": "Kék szentjánosbogarak"
+	},
+	"palette": {
+		"group": "GroupFIREFLIES"
 	}
 }

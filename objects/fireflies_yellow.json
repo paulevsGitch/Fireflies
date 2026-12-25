@@ -42,5 +42,15 @@
 				"frames": 128
 			}
 		}
+	},
+	"names": {
+		"ru": "Желтые светлячки",
+		"pl": "Żółte świetliki",
+		"cz": "Žluté světlušky",
+		"de": "Gelbe Glühwürmchen",
+		"hu": "Sárga szentjánosbogarak"
+	},
+	"palette": {
+		"group": "GroupFIREFLIES"
 	}
 }
